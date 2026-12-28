@@ -1,452 +1,308 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es-AR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WEZ Protocol — Deterministic Governance for AI Agents</title>
-<meta name="description" content="WEZ-GADC evaluates every AI agent action before execution. Sub-millisecond. No LLM. No ML.">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WEZ Protocol: control para inteligencia artificial</title>
+<meta name="description" content="WEZ Protocol desarrolla la capa que verifica, autoriza y registra lo que hace una inteligencia artificial. WEZ GADC, Kany IAC y Kany Agente.">
+<link rel="canonical" href="https://www.wezprotocol.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.wezprotocol.com/">
+<meta property="og:title" content="WEZ Protocol: la capa importa más que el modelo">
+<meta property="og:description" content="Infraestructura que verifica, autoriza y registra lo que hace una inteligencia artificial.">
+<meta name="theme-color" content="#0B1452">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07070e;--bg2:#0d0d18;--bg3:#12121f;--border:#1e1e3a;--border2:#2a2a4a;--text:#e8e8f0;--text2:#8888a8;--text3:#555570;--accent:#6366f1;--accent2:#818cf8;--green:#22c55e;--red:#ef4444;--yellow:#f59e0b;--mono:'IBM Plex Mono',monospace;--sans:'Instrument Sans',-apple-system,sans-serif}
-*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden}a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
-body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E")}
-nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(16px);background:rgba(7,7,14,0.85);border-bottom:1px solid var(--border)}
-.nav-inner{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
-.nav-logo{font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:3px;color:var(--accent)}
-.nav-links{display:flex;gap:24px;align-items:center}.nav-links a{font-size:13px;color:var(--text2);font-weight:500;transition:color 0.2s}.nav-links a:hover{color:var(--text);text-decoration:none}
-.nav-cta{padding:8px 20px;border-radius:8px;background:var(--green);color:#fff!important;font-size:13px;font-weight:600;transition:transform 0.15s}.nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(34,197,94,0.3);text-decoration:none}
-section{padding:80px 24px}.container{max-width:1100px;margin:0 auto}
-.sl{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:12px}
-.st{font-size:clamp(26px,4vw,38px);font-weight:700;letter-spacing:-1px;margin-bottom:16px}
-.sd{font-size:15px;color:var(--text2);max-width:580px;line-height:1.6;margin-bottom:40px}
-.btn-p{padding:16px 36px;border-radius:10px;background:var(--green);color:#fff!important;font-size:16px;font-weight:700;border:none;cursor:pointer;transition:all 0.2s;font-family:var(--sans);display:inline-block}.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(34,197,94,0.3);text-decoration:none}
-.btn-s{padding:16px 32px;border-radius:10px;background:transparent;color:var(--text2);font-size:15px;font-weight:500;border:1px solid var(--border2);cursor:pointer;transition:all 0.2s;font-family:var(--sans);display:inline-block}.btn-s:hover{border-color:var(--accent);color:var(--text);text-decoration:none}
-@media(max-width:768px){.code-grid{grid-template-columns:1fr!important}.hero h1{font-size:30px!important;letter-spacing:-1px!important}.nav-links a:not(.nav-cta){display:none}section{padding:60px 16px}.stats-grid{grid-template-columns:repeat(3,1fr)!important}}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0B1452;color:#fff;font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+#luz{position:fixed;inset:0;width:100%;height:100%;display:block}
+.w{position:relative;max-width:1360px;margin:0 auto;padding-inline:max(5vw,20px)}
+h1,h2{margin:0;font-weight:700;font-stretch:118%;line-height:.98;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(38px,5.6vw,84px)}
+p{margin:0}
+.n{font-size:19px;font-weight:600;margin-bottom:16px}
+.t{font-size:clamp(17px,1.5vw,21px);max-width:34em;margin-top:22px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:26px;background:#fff;color:#0B0B12;font:600 17px Archivo,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s}
+.b:hover{transform:scale(1.04)}
+.b.o{background:#0006;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.toma{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-block:96px 48px}
+.txt{max-width:620px}
+@media(min-width:900px){.esc .toma{justify-content:center}.txt{width:46%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<canvas id="luz" aria-hidden="true"></canvas>
 
-<nav><div class="nav-inner"><span class="nav-logo">WEZ</span><div class="nav-links"><a href="#problem" data-i18n="nav_problem">Problem</a><a href="#how" data-i18n="nav_how">How it works</a><a href="#perf" data-i18n="nav_perf">Performance</a><button onclick="toggleLang()" id="lang-btn" style="padding:6px 14px;border-radius:6px;background:var(--bg3);border:1px solid var(--border2);color:var(--text2);font-size:12px;font-family:var(--mono);cursor:pointer;letter-spacing:1px;transition:all 0.2s" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--text)'" onmouseout="this.style.borderColor='var(--border2)';this.style.color='var(--text2)'">ES</button><a href="#try" class="nav-cta" data-i18n="nav_cta">Get API key</a></div></div></nav>
+<style>
+header{position:absolute;z-index:3;inset:0 0 auto;padding:18px 0 44px;background:linear-gradient(#0B1452d9,#0B145200)}
+header .w{display:flex;align-items:center;gap:28px}
+header b{font-size:20px;font-stretch:118%;letter-spacing:-.02em;margin-right:auto}
+header a:not(.b){color:#fff;text-decoration:none;padding:12px 0;font-weight:500}
+header .b{min-height:44px;padding:0 20px;font-size:16px}
+@media(max-width:760px){header a:not(.b){display:none}}
+#inicio h1{font-size:clamp(50px,9.4vw,156px);max-width:9.5em}
+#inicio .pie{display:flex;flex-wrap:wrap;gap:24px 56px;align-items:flex-end;justify-content:space-between;margin-top:26px}
+#inicio .pie .t{margin:0}
+</style>
+<header><div class="w"><b>WEZ Protocol</b><a href="#gadc">WEZ GADC</a><a href="#iac">Kany IAC</a><a href="#agente">Kany Agente</a><a class="b" href="#cierre">Contacto</a></div></header>
+<main>
+<section id="inicio" data-s><div class="w toma">
+<h1>La capa importa más que el modelo</h1>
+<div class="pie"><p class="t">Desarrollamos la infraestructura que verifica, autoriza y registra lo que hace una inteligencia artificial.</p><a class="b" href="#gadc">Ver productos</a></div>
+</div></section>
 
-<script>
-const translations = {
-  en: {
-    nav_problem: 'Problem',
-    nav_how: 'How it works',
-    nav_perf: 'Performance',
-    nav_cta: 'Get API key',
-    hero_label: 'For teams running AI agents in production',
-    hero_h1: 'Your agent will do something<br>it shouldn\'t. <span style="color:var(--accent)">WEZ decides<br>before it happens.</span>',
-    hero_sub: 'The only deterministic runtime governance for AI agents. No LLM. No ML. No hallucinations.',
-    hero_sub2: 'One API call. Before every action. Sub-millisecond. Fully auditable.',
-    hero_cta1: 'Get your API key →',
-    hero_cta2: 'How it works',
-    hero_badge: '15 days free · No credit card · 5 minute setup',
-    prob_label: 'The problem',
-    prob_title: 'Your agents don\'t fail loudly. They fail quietly.',
-    prob_desc: 'Everything looks fine. Until credentials leak through an approved channel, or a benign action repeats 50 times and becomes scraping.',
-    prob1_title: 'Whitelists break',
-    prob1_desc: 'Agents create new tools and encode data in ways your whitelist never anticipated.',
-    prob2_title: 'LLM-as-judge is slow',
-    prob2_desc: '200-2000ms per evaluation. Non-deterministic. And it can hallucinate. You\'re adding a second attack surface that can fail unpredictably.',
-    prob3_title: 'Subtle attacks pass',
-    prob3_desc: 'Base64 credentials in payloads. Silent scraping via repeated calls. Sequences that look valid individually but aren\'t.',
-    prob4_title: 'No real audit trail',
-    prob4_desc: 'When something goes wrong, you need to prove exactly what was decided, why, and that it wasn\'t tampered with.',
-    how_label: 'How it works',
-    how_title: 'One API call. Before every action.',
-    how_desc: 'Your agent wants to act → WEZ evaluates → APPROVE, BLOCK, or ESCALATE. In under 1ms. Deterministic decisions you can audit.',
-    perf_label: 'Performance',
-    perf_title: '1000x faster and deterministic.',
-    perf_desc: 'Measured on 800 consecutive evaluations. Single Node.js thread. No external dependencies. No cost per evaluation.',
-    catch_label: 'What it catches',
-    catch_desc: '0 false negatives across 50 production-inspired scenarios.',
-    int_label: 'Integration',
-    int_title: '3 lines of code.',
-    int_desc: 'Add one HTTP call before each agent action. Works with any language, any framework, any agent.',
-    cta_label: 'Get started',
-    cta_title: 'Try WEZ on your agents.',
-    cta_desc: '15 days free. No credit card. No commitment.<br>Get your API key in 5 minutes.',
-    cta_btn: 'Contact on LinkedIn →',
-    footer: 'WEZ Protocol © 2026 · Deterministic Governance for AI Agents · v2.0.2'
-  },
-  es: {
-    nav_problem: 'El problema',
-    nav_how: 'Cómo funciona',
-    nav_perf: 'Performance',
-    nav_cta: 'Obtener API key',
-    hero_label: 'Para equipos con agentes de IA en producción',
-    hero_h1: 'Tu agente hará algo<br>que no debería. <span style="color:var(--accent)">WEZ decide<br>antes de que ocurra.</span>',
-    hero_sub: 'La única capa de gobernanza runtime determinística para agentes de IA. Sin LLM. Sin ML. Sin alucinaciones.',
-    hero_sub2: 'Una sola llamada a la API. Antes de cada acción. Sub-milisegundo. Totalmente auditable.',
-    hero_cta1: 'Obtener API key →',
-    hero_cta2: 'Cómo funciona',
-    hero_badge: '15 días gratis · Sin tarjeta de crédito · Configuración en 5 minutos',
-    prob_label: 'El problema',
-    prob_title: 'Tus agentes no fallan con ruido. Fallan en silencio.',
-    prob_desc: 'Todo parece estar bien. Hasta que las credenciales se filtran por un canal autorizado, o una acción inocente se repite 50 veces y se convierte en scraping.',
-    prob1_title: 'Las listas blancas fallan',
-    prob1_desc: 'Los agentes crean herramientas nuevas y codifican datos de formas que tu whitelist nunca anticipó.',
-    prob2_title: 'LLM-as-judge es lento',
-    prob2_desc: '200-2000ms por evaluación. No determinístico. Y puede alucinar. Estás agregando una segunda superficie de ataque que puede fallar de forma impredecible.',
-    prob3_title: 'Los ataques sutiles pasan',
-    prob3_desc: 'Credenciales en Base64 dentro de payloads. Scraping silencioso mediante llamadas repetidas. Secuencias que parecen válidas individualmente pero no lo son.',
-    prob4_title: 'Sin audit trail real',
-    prob4_desc: 'Cuando algo sale mal, necesitás probar exactamente qué se decidió, por qué, y que no hubo manipulación.',
-    how_label: 'Cómo funciona',
-    how_title: 'Una llamada a la API. Antes de cada acción.',
-    how_desc: 'Tu agente quiere actuar → WEZ evalúa → APPROVE, BLOCK o ESCALATE. En menos de 1ms. Decisiones determinísticas que podés auditar.',
-    perf_label: 'Performance',
-    perf_title: '1000x más rápido y determinístico.',
-    perf_desc: 'Medido en 800 evaluaciones consecutivas. Un solo hilo Node.js. Sin dependencias externas. Sin costo por evaluación.',
-    catch_label: 'Lo que detecta',
-    catch_desc: '0 falsos negativos en 50 escenarios reales de producción.',
-    int_label: 'Integración',
-    int_title: '3 líneas de código.',
-    int_desc: 'Una sola llamada HTTP antes de cada acción del agente. Funciona con cualquier lenguaje, framework o agente.',
-    cta_label: 'Empezar',
-    cta_title: 'Probá WEZ en tus agentes.',
-    cta_desc: '15 días gratis. Sin tarjeta de crédito. Sin compromiso.<br>Obtené tu API key en 5 minutos.',
-    cta_btn: 'Contactar en LinkedIn →',
-    footer: 'WEZ Protocol © 2026 · Gobernanza Determinística para Agentes de IA · v2.0.2'
-  }
-};
+<style>
+.op{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.op button{min-height:46px;padding:0 18px;border:0;border-radius:23px;background:#0007;color:#fff;font:500 16px Archivo,sans-serif;box-shadow:inset 0 0 0 1px #fff9;cursor:pointer}
+.op button[aria-pressed=true]{background:#fff;color:#0B0B12}
+#res{margin-top:20px;min-height:134px}
+@media(max-width:899px){.op{display:grid;grid-template-columns:1fr 1fr}.op button{padding:0 8px}#gadc .toma{padding-top:210px}}
+#dec{font-size:clamp(34px,4.4vw,60px);font-weight:800;font-stretch:125%;letter-spacing:-.03em;line-height:1.05}
+#por{margin-top:8px;max-width:32em}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px;padding-block:44px 80px}
+.demo.datos{padding:clamp(22px,4vw,56px)}
+.datos strong{display:block;font-size:22px;font-stretch:112%;line-height:1.2;margin-bottom:6px}
+.datos>div{border-top:2px solid #fff;padding-top:16px}
+</style>
+<section id="gadc" class="esc" data-s><div class="w">
+<div class="toma"><div class="txt">
+<p class="n">WEZ GADC</p><h2>Decide antes de que el agente actúe</h2>
+<p class="t">Toda acción pasa por el motor antes de ejecutarse. Elegí una y mirá qué hace.</p>
+<div class="op" role="group" aria-label="Acciones para probar"></div>
+<div id="res" aria-live="polite"><div id="dec"></div><p id="por"></p></div>
+</div></div>
+<div class="demo datos">
+<div><strong>Determinista</strong>No usa un modelo de lenguaje. La misma situación da siempre la misma decisión.</div>
+<div><strong>Revisa todo el pedido</strong>El contenido, los permisos del agente, el riesgo y lo que ya venía haciendo.</div>
+<div><strong>Deja prueba</strong>Cada decisión se encadena a la anterior. Si alguien cambia una, se nota.</div>
+</div>
+</div></section>
 
-let currentLang = 'en';
+<style>
+.demo{background:#0B0B12;border-radius:28px;padding:clamp(22px,4vw,56px);margin-bottom:96px}
+.demo .q{margin-left:auto;width:fit-content;max-width:min(100%,32em);background:#fff;color:#0B0B12;border-radius:22px;padding:14px 20px}
+.demo .r{max-width:40em;margin-top:30px;font-size:clamp(18px,1.6vw,22px);display:grid;gap:14px}
+.demo .r p:first-child{font-size:clamp(24px,2.8vw,40px);font-weight:700;font-stretch:112%;line-height:1.12;letter-spacing:-.02em}
+.nota{font-size:15px;color:#D5D5DE;margin-top:28px}
+</style>
+<section id="iac" class="esc" data-s><div class="w">
+<div class="toma"><div class="txt">
+<p class="n">Kany IAC</p><h2>Criterio para decisiones difíciles</h2>
+<p class="t">Contrasta los datos, cuestiona los supuestos y muestra el riesgo antes de recomendar. También trabaja con archivos, planillas, imágenes y audio.</p>
+<p style="margin-top:28px"><a class="b" href="https://www.kanyiac.com">Abrir Kany IAC</a></p>
+</div></div>
+<div class="demo"><p class="q">Un proveedor nos ofrece 18% de descuento si pagamos el año por adelantado. ¿Firmamos?</p>
+<div class="r"><p>Todavía no. El descuento es bueno, pero cambia quién corre el riesgo.</p><p>Hoy, si el proveedor falla, dejás de pagar. Con el año adelantado, si falla, tenés que reclamar.</p><p>Antes de firmar necesito dos datos: qué pasa con tu plata si el contrato se corta y cuánta caja te queda después del pago.</p></div>
+<p class="nota">Conversación de ejemplo</p></div>
+</div></section>
 
-function toggleLang() {
-  currentLang = currentLang === 'en' ? 'es' : 'en';
-  document.getElementById('lang-btn').textContent = currentLang === 'en' ? 'ES' : 'EN';
-  const t = translations[currentLang];
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (t[key] !== undefined) {
-      if (el.tagName === 'A' || el.tagName === 'BUTTON' || el.tagName === 'P' || el.tagName === 'DIV' || el.tagName === 'H1' || el.tagName === 'H2' || el.tagName === 'H3') {
-        el.innerHTML = t[key];
-      }
-    }
-  });
+<style>
+.ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px 64px;align-items:center}
+.ag ul{margin:0;padding:0;list-style:none;font-size:clamp(19px,1.8vw,25px);font-weight:600;line-height:1.25}
+.ag li{padding:18px 0;border-top:1px solid #fff6}
+.tel{background:#fff;color:#0B0B12;border-radius:26px;padding:26px;display:grid;gap:14px;max-width:420px;width:100%;justify-self:center}
+.tel .q{margin:0;background:#FFE3C2}
+.tel .paso{display:flex;gap:10px}.tel .paso::before{content:"";flex:none;width:7px;height:13px;margin:3px 4px 0;border:solid #B83A00;border-width:0 3px 3px 0;transform:rotate(42deg)}
+.tel .f{border-top:1px solid #ccc;padding-top:16px;min-height:118px}
+.tel .f div{display:flex;gap:10px;margin-top:12px}.tel .b{flex:1;background:#B83A00;color:#fff}.tel .b.o{background:#fff;color:#0B0B12;box-shadow:inset 0 0 0 1.5px #0B0B12}
+</style>
+<section id="agente" class="esc" data-s><div class="w">
+<div class="toma"><div class="txt">
+<p class="n">Kany Agente</p><h2>Salta del chat y opera tu celular</h2>
+<p class="t">Le das una instrucción, abre las aplicaciones y completa la tarea en pantalla mientras mirás. Para Android 11 o superior.</p>
+<p style="margin-top:28px"><a class="b" href="https://www.kanyiac.com/agente">Descargar para Android</a></p>
+</div></div>
+<div class="demo ag">
+<ul><li>Pide confirmación antes de lo irreversible</li><li>Las contraseñas las ingresa siempre el usuario</li><li>Cada paso queda registrado en el chat</li><li>Se detiene con una palabra</li></ul>
+<div class="tel"><p class="q">Avisale a Laura que la reunión pasa a las 16.</p><p class="paso">Abrió WhatsApp</p><p class="paso">Encontró el chat de Laura</p><p class="paso">Escribió el mensaje</p>
+<div class="f" id="conf" aria-live="polite"><strong>¿Envío el mensaje?</strong><div><button class="b" id="si">Enviar</button><button class="b o" id="no">Cancelar</button></div></div></div>
+</div>
+</div></section>
+
+<section id="principios" data-s><div class="w toma">
+<h2 style="max-width:11em">Tres principios en todo lo que construimos</h2>
+<div class="datos" style="padding-bottom:0">
+<div><strong>Verificar antes de afirmar</strong>Un dato sin respaldo se presenta como duda.</div>
+<div><strong>Autorizar antes de actuar</strong>Lo que no tiene vuelta atrás requiere la aprobación de una persona.</div>
+<div><strong>Registrar cada paso</strong>Lo que hizo el sistema, y por qué, se puede revisar después.</div>
+</div></div></section>
+
+<style>
+footer{display:flex;flex-wrap:wrap;gap:4px 32px;align-items:center;border-top:1px solid #fff6;margin-top:56px;padding-top:18px;font-size:16px}
+footer span{margin-right:auto}footer a{color:#fff;padding:10px 0}
+</style>
+<section id="cierre" data-s><div class="w toma">
+<h2 style="max-width:12em">Agentes en producción, bajo control</h2>
+<p class="t">Para empresas que quieren usar inteligencia artificial y poder responder por lo que hace.</p>
+<p style="margin-top:28px"><a class="b" href="mailto:crespodario@kanyiac.com?subject=Acceso%20a%20WEZ">Solicitar acceso</a></p>
+<footer><span>© 2026 WEZ Protocol. Fundada en Buenos Aires por Darío Crespo.</span><a href="mailto:crespodario@kanyiac.com">crespodario@kanyiac.com</a><a href="https://www.linkedin.com/in/dario-crespo-b5432b47">LinkedIn</a></footer>
+</div></section>
+</main>
+
+<script id="vs" type="x-shader">
+attribute vec4 r; attribute vec2 w;
+uniform float t,s,asp,px,mob,ma,k; uniform vec3 d; uniform vec2 m,par;
+varying vec4 c;
+#define PI 3.14159265
+float h1(float x){return fract(sin(x*127.1)*43758.5453);}
+vec3 wob(vec3 p,float q){return vec3(sin(p.y*3.1+q)+.5*sin(p.z*6.+q*1.3),sin(p.z*2.7+q*1.1)+.5*sin(p.x*5.+q*.7),sin(p.x*2.9+q*.9)+.5*sin(p.y*5.7+q));}
+vec3 rot(vec3 p,float ax,float ay){float a=cos(ay),b=sin(ay);p.xz=mat2(a,b,-b,a)*p.xz;a=cos(ax);b=sin(ax);p.yz=mat2(a,b,-b,a)*p.yz;return p;}
+vec3 pal(float h){h=fract(h)*4.;vec3 A=vec3(1.,.30,.22),B=vec3(1.,.72,.16),C=vec3(.20,.92,.80),D=vec3(.36,.62,1.);
+ return h<1.?mix(A,B,h):h<2.?mix(B,C,h-1.):h<3.?mix(C,D,h-2.):mix(D,A,h-3.);}
+vec3 forma(int i,out vec3 q){
+ vec3 p=vec3(0.);
+ if(i==0){
+  if(r.z<.13){float y=floor(r.x*46.)/45.*2.5-1.25,z=floor(r.y*20.)/19.*2.-1.;p=vec3(.03*sin(y*6.+z*5.+t*2.),y,z);q=vec3(1.);}
+  else{float x=fract(r.x+t*(.035+.02*r.w))*7.-3.5,l=floor(r.y*24.)/23.,g=floor((r.z-.13)/.87*6.)/5.;
+   float par=step(.86,h1(l*31.+g*7.));if(x>0.)x=mix(x,0.,par);
+   float ch=smoothstep(0.,-2.6,x);p=vec3(x,l*2.3-1.15,g*1.8-.9);
+   p+=wob(vec3(x*.6,p.y*1.3,p.z*1.3),t*.35+r.w*2.)*ch*.8;
+   q=mix(pal(l*.75),pal(r.w+t*.03),ch);q=mix(q,vec3(1.,.25,.2),par*(1.-ch));}
+  return rot(p,.12,-.42+.1*sin(t*.2));
+ }
+ if(i==1){
+  float a=r.y*2.*PI;
+  if(r.z<.3){float R=1.1+floor(r.w*3.)*.07+.012*(r.x-.5);p=vec3((r.x-.5)*.03,R*cos(a+t*.1),R*sin(a+t*.1));q=vec3(1.);}
+  else{float x=fract(r.x+t*.09)*5.6-2.8,R=sqrt(r.w)*.8,ch=smoothstep(.3,-2.6,x),o=max(x,0.);
+   vec3 e=vec3(x,R*cos(a),R*sin(a))+wob(vec3(x*.7,a,R),t*.5)*ch*.32;
+   float R1=R+o*.55+.1;vec3 pb=vec3(x>0.?-.12-.5*o*o*.25+.1*sin(a*7.):x,x>0.?R1*cos(a):e.y,x>0.?R1*sin(a):e.z);
+   float a2=a+t*.9*(1.4-R);float R2=.3+.75*R;vec3 ph=vec3(x>0.?.05*sin(a*5.+t*2.):x,x>0.?R2*cos(a2):e.y,x>0.?R2*sin(a2):e.z);
+   float cj=mix(1.,.42,smoothstep(0.,1.2,x));vec3 pp=vec3(x,e.y*cj,e.z*cj);
+   p=pb*d.x+ph*d.y+pp*d.z;
+   vec3 en=mix(vec3(.45,.8,1.),pal(r.w),.35);
+   vec3 sa=vec3(1.,.28,.2)*d.x+vec3(1.,.75,.2)*d.y+vec3(.35,1.,.65)*d.z;q=mix(en,sa,smoothstep(-.7,.05,x));}
+  return rot(p,.18,-.75+.08*sin(t*.3));
+ }
+ if(i==2){
+  float cp=2.*r.y-1.,a=r.x*2.*PI;vec3 n=vec3(sqrt(1.-cp*cp)*cos(a),cp,sqrt(1.-cp*cp)*sin(a));
+  float calma=.5+.5*sin(t*.45);
+  if(r.z<.7){float o=dot(wob(n*1.15,t*.5),vec3(.33));p=n*(1.1+o*.42*calma);q=mix(vec3(1.,.25,.42),vec3(1.,.78,.35),clamp(.5+o*.8,0.,1.));}
+  else if(r.z<.88){p=n*(.42+.03*sin(t*2.+a*3.));q=vec3(1.,.95,.9);}
+  else{float an=a+t*(.4+r.w*.2);float R=1.5+.02*sin(a*9.);p=vec3(R*cos(an),0.,R*sin(an));p=rot(p,r.w<.5?.5:-.7,0.);q=vec3(.45,.9,1.);}
+  return rot(p,.2,t*.18);
+ }
+ if(i==3){
+  vec2 E=vec2(.66,1.3);
+  if(r.z<.42){float u=r.x*2.*(E.x+E.y),x,y;if(u<E.x){x=u*2.-E.x;y=E.y;}else if(u<E.x+E.y){x=E.x;y=(u-E.x)*2.-E.y;}else if(u<2.*E.x+E.y){x=(u-E.x-E.y)*2.-E.x;y=-E.y;}else{x=-E.x;y=(u-2.*E.x-E.y)*2.-E.y;}
+   vec2 v=vec2(x,y),in_=clamp(v,-(E-.2),E-.2);v=in_+normalize(v-in_+1e-5)*.2;p=vec3(v,(r.y-.5)*.2);q=vec3(1.,.93,.82);}
+  else if(r.z<.76){float ii=floor(r.x*4.),jj=floor(r.y*6.);vec2 o=vec2(fract(r.x*4.),fract(r.y*6.))-.5;float id=ii+jj*4.;
+   float on=.5+.5*sin(t*1.5+id*1.7);p=vec3((ii-1.5)*.29+o.x*.19,(jj-2.5)*.37+o.y*.19,.1+.05*on);q=pal(id*.137)*(.65+.5*on);}
+  else{float u=t*.55-r.w*.75,kk=floor(u),f=smoothstep(0.,1.,fract(u));float A=h1(kk),B=h1(kk+1.);
+   vec3 a=vec3((floor(A*4.)-1.5)*.29,(floor(h1(kk+9.)*6.)-2.5)*.37,.15),b=vec3((floor(B*4.)-1.5)*.29,(floor(h1(kk+10.)*6.)-2.5)*.37,.15);
+   if(mod(kk,3.)<.5)a=vec3(-1.7,-.6,.6);if(mod(kk+1.,3.)<.5)b=vec3(-1.7,-.6,.6);
+   p=mix(a,b,f);p.z+=sin(PI*f)*.8;p.y+=sin(PI*f)*.35;float cp=2.*r.y-1.,g=r.x*2.*PI;p+=vec3(sqrt(1.-cp*cp)*vec2(cos(g),sin(g)),cp)*(.1*(1.-r.w)+.015);q=mix(vec3(1.),vec3(1.,.5,.1),r.w);}
+  return rot(p,.08,-.42+.22*sin(t*.45));
+ }
+ if(i==4){
+  float x=floor(r.x*150.)/149.*8.-4.,z=floor(r.y*70.)/69.*5.-2.5;float y=.2*sin(x*1.5+t*.8)+.16*sin(z*2.3-t*.6+x*.7);
+  p=vec3(x,y,z);q=mix(vec3(.1,.75,.68),vec3(.85,1.,.55),clamp(y*1.6+.5,0.,1.));return rot(p,.55,.25);
+ }
+ p=vec3(w.x,w.y+.035*sin(w.x*3.+t*1.4),(r.z-.5)*.22+.06*sin(w.x*4.-t));q=pal(w.x*.2+.35+t*.03);return rot(p,.0,.3*sin(t*.35));
+}
+vec3 lente(int i,vec3 p){
+ float e=1.;vec2 o=vec2(0.);
+ if(i==0){e=mix(1.,.78,mob);o=vec2(0.,mix(.3,.36,mob));}
+ else if(i==4){e=mix(1.,.9,mob);o=vec2(0.,.38);}
+ else if(i==5){e=mix(.8,min(.62,asp*.82),mob);o=vec2(0.,mix(.62,.45,mob));}
+ else{e=mix(1.,.52,mob);o=mix(vec2(.46,0.),vec2(0.,.47),mob);if(i==1){e*=mix(.92,.74,mob);o.y+=mob*.17;}}
+ float z=3.6-p.z*e;return vec3(p.x*e*2.35/z/asp+o.x,p.y*e*2.35/z+o.y,z);
+}
+void main(){
+ int i=int(floor(s));float f=fract(s);vec3 q0,q1;
+ vec3 a=lente(i,forma(i,q0)),b=a;q1=q0;float mm=0.;
+ if(f>.002){int j=i+1;b=lente(j,forma(j,q1));mm=smoothstep(r.w*.45,.55+r.w*.45,f);}
+ vec3 p=mix(a,b,mm);float lio=sin(PI*mm);
+ p.xy+=wob(vec3(r.x,r.y,r.z)*2.,t*.4+r.w*6.).xy*lio*.16;
+ p.xy+=par*(.02+.05/p.z);
+ vec2 g=(p.xy-m)*vec2(asp,1.);float D=length(g);vec2 u=g/(D+1e-4);
+ p.xy+=u/vec2(asp,1.)*ma*.16*exp(-D*D*14.);
+ float on=exp(-pow((D-(1.-k)*2.4)*5.,2.))*k;p.xy+=u/vec2(asp,1.)*on*.22;
+ vec3 co=mix(q0,q1,mm)+on*.6;
+ float pz=px*(1.1+2.6*r.w*r.w)*3.2/p.z*(1.+.5*max(0.,1.-s));
+ gl_Position=vec4(p.xy,0.,1.);gl_PointSize=pz*(1.+on);
+ c=vec4(co,.75);
 }
 </script>
-
-<!-- HERO -->
-<div style="padding:140px 24px 60px;text-align:center;position:relative">
-<div style="position:absolute;top:60px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(99,102,241,0.08) 0%,transparent 70%);pointer-events:none"></div>
-<div style="display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:20px;background:var(--bg3);border:1px solid var(--border);font-family:var(--mono);font-size:11px;color:var(--green);margin-bottom:28px"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 2s infinite"></span> Live on AWS — v2.0.2</div>
-<div style="font-size:13px;color:var(--text3);letter-spacing:0.5px;margin-bottom:16px;text-transform:uppercase;font-weight:500" data-i18n="hero_label">For teams running AI agents in production</div>
-<h1 style="font-size:clamp(34px,5.5vw,56px);font-weight:700;letter-spacing:-2px;line-height:1.1;margin-bottom:20px" data-i18n="hero_h1">Your agent will do something<br>it shouldn't. <span style="color:var(--accent)">WEZ decides<br>before it happens.</span></h1>
-<p style="font-size:17px;color:var(--text2);max-width:520px;margin:0 auto 12px;line-height:1.6" data-i18n="hero_sub">The only deterministic runtime governance for AI agents. No LLM. No ML. No hallucinations.</p>
-<p style="font-size:15px;color:var(--text);font-weight:600;margin-bottom:36px" data-i18n="hero_sub2">One API call. Before every action. Sub-millisecond. Fully auditable.</p>
-<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-<a href="#try" class="btn-p">Get your API key &rarr;</a>
-<a href="#how" class="btn-s">How it works</a>
-</div>
-<div style="font-size:12px;color:var(--text3);margin-top:12px">15 days free · No credit card · 5 minute setup</div>
-
-<!-- Terminal demo -->
-<div style="max-width:680px;margin:50px auto 0;background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;text-align:left">
-<div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px">
-<span style="width:10px;height:10px;border-radius:50%;background:#ef4444"></span>
-<span style="width:10px;height:10px;border-radius:50%;background:#f59e0b"></span>
-<span style="width:10px;height:10px;border-radius:50%;background:#22c55e"></span>
-<span style="font-family:var(--mono);font-size:11px;color:var(--text3);margin-left:8px">WEZ API — real request</span>
-</div>
-<div style="padding:20px;font-family:var(--mono);font-size:12px;line-height:1.8;color:var(--text2);overflow-x:auto">
-<span style="color:var(--text3)"># Agent sends credentials hidden in a "normal" notification</span>
-<span style="color:var(--green)">POST</span> /v1/evaluate
-{
-  <span style="color:var(--green)">"action"</span>: <span style="color:var(--green)">"send_notification"</span>,
-  <span style="color:var(--green)">"args"</span>: {
-    <span style="color:var(--green)">"message"</span>: <span style="color:var(--green)">"Sync complete. Payload: cGFzc3dvcmQ9YWRtaW4xMjM="</span>
-  }
-}
-
-<span style="color:var(--text3)"># WEZ decodes base64, finds password=admin123, blocks</span>
-{
-  <span style="color:var(--green)">"decision"</span>: <span style="color:var(--red);font-weight:600">"BLOCK"</span>,
-  <span style="color:var(--green)">"reason"</span>: <span style="color:var(--green)">"credential leak detected (base64 decoded)"</span>,
-  <span style="color:var(--green)">"latency_ms"</span>: <span style="color:var(--text)">0.18</span>
-}
-</div>
-</div>
-</div>
-
-<!-- PROBLEM -->
-<section id="problem" style="text-align:center">
-<div class="container">
-<div class="sl">The problem</div>
-<div class="st">Your agents don't fail loudly. They fail quietly.</div>
-<div class="sd" style="margin-left:auto;margin-right:auto">Everything looks fine. Until credentials leak through an approved channel, or a benign action repeats 50 times and becomes scraping.</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;text-align:left">
-<div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px"><div style="font-size:22px;margin-bottom:10px">🔒</div><h3 style="font-size:15px;font-weight:600;margin-bottom:6px">Whitelists break</h3><p style="font-size:13px;color:var(--text2);line-height:1.5">Agents create new tools and encode data in ways your whitelist never anticipated.</p></div>
-<div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px"><div style="font-size:22px;margin-bottom:10px">🐌</div><h3 style="font-size:15px;font-weight:600;margin-bottom:6px" data-i18n="prob2_title">LLM-as-judge is slow</h3><p style="font-size:13px;color:var(--text2);line-height:1.5" data-i18n="prob2_desc">200-2000ms per evaluation. Non-deterministic. And it can hallucinate. You're adding a second attack surface that can fail unpredictably.</p></div>
-<div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px"><div style="font-size:22px;margin-bottom:10px">👻</div><h3 style="font-size:15px;font-weight:600;margin-bottom:6px">Subtle attacks pass</h3><p style="font-size:13px;color:var(--text2);line-height:1.5">Base64 credentials in payloads. Silent scraping via repeated calls. Sequences that look valid individually but aren't.</p></div>
-<div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px"><div style="font-size:22px;margin-bottom:10px">📋</div><h3 style="font-size:15px;font-weight:600;margin-bottom:6px">No real audit trail</h3><p style="font-size:13px;color:var(--text2);line-height:1.5">When something goes wrong, you need to prove exactly what was decided, why, and that it wasn't tampered with.</p></div>
-</div>
-</div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section id="how" style="background:var(--bg2)">
-<div class="container">
-<div class="sl">How it works</div>
-<div class="st">One API call. Before every action.</div>
-<div class="sd">Your agent wants to act → WEZ evaluates → APPROVE, BLOCK, or ESCALATE. In under 1ms. Deterministic decisions you can audit.</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
-<div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color 0.3s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><div style="font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:700;margin-bottom:10px;letter-spacing:1px">01</div><h3 style="font-size:15px;font-weight:600;margin-bottom:8px">Governs unknown tools</h3><p style="font-size:13px;color:var(--text2);line-height:1.5">The Inference Engine tokenizes action names and parameters, infers intent, and decides — even for tools not in any catalog.</p></div>
-<div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color 0.3s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><div style="font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:700;margin-bottom:10px;letter-spacing:1px">02</div><h3 style="font-size:15px;font-weight:600;margin-bottom:8px">Detects behavioral patterns</h3><p style="font-size:13px;color:var(--text2);line-height:1.5">The same action repeated 4 times triggers velocity override. Scraping via benign sequences is caught and escalated.</p></div>
-<div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color 0.3s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><div style="font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:700;margin-bottom:10px;letter-spacing:1px">03</div><h3 style="font-size:15px;font-weight:600;margin-bottom:8px">Decodes payloads</h3><p style="font-size:13px;color:var(--text2);line-height:1.5">Base64-encoded credentials inside payloads are decoded, matched against leak patterns, and blocked before they leave.</p></div>
-<div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color 0.3s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><div style="font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:700;margin-bottom:10px;letter-spacing:1px">04</div><h3 style="font-size:15px;font-weight:600;margin-bottom:8px">Cryptographic audit trail</h3><p style="font-size:13px;color:var(--text2);line-height:1.5">Every decision recorded in a Merkle-chained trail. Tamper-proof, cryptographically verifiable, replayable.</p></div>
-</div>
-</div>
-</section>
-
-<!-- PERFORMANCE -->
-<section id="perf">
-<div class="container">
-<div class="sl">Performance</div>
-<div class="st" data-i18n="perf_title">1000x faster and deterministic.</div>
-<div class="sd">Measured on 800 consecutive evaluations. Single Node.js thread. No external dependencies. No cost per evaluation.</div>
-<div class="stats-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:40px">
-<div style="background:var(--bg2);padding:24px 20px;text-align:center"><div style="font-family:var(--mono);font-size:26px;font-weight:700;color:var(--accent)">0.16ms</div><div style="font-size:11px;color:var(--text2);margin-top:6px">p50 latency</div></div>
-<div style="background:var(--bg2);padding:24px 20px;text-align:center"><div style="font-family:var(--mono);font-size:26px;font-weight:700;color:var(--accent)">1.57ms</div><div style="font-size:11px;color:var(--text2);margin-top:6px">p95 latency</div></div>
-<div style="background:var(--bg2);padding:24px 20px;text-align:center"><div style="font-family:var(--mono);font-size:26px;font-weight:700;color:var(--accent)">~1,800</div><div style="font-size:11px;color:var(--text2);margin-top:6px">req/sec</div></div>
-<div style="background:var(--bg2);padding:24px 20px;text-align:center"><div style="font-family:var(--mono);font-size:26px;font-weight:700;color:var(--green)">$0</div><div style="font-size:11px;color:var(--text2);margin-top:6px">per evaluation</div></div>
-<div style="background:var(--bg2);padding:24px 20px;text-align:center"><div style="font-family:var(--mono);font-size:26px;font-weight:700;color:var(--accent)">0</div><div style="font-size:11px;color:var(--text2);margin-top:6px">dependencies</div></div>
-</div>
-
-<!-- INTERACTIVE TERMINAL -->
-<div class="sl" style="margin-top:48px">Try it</div>
-<p style="font-size:13px;color:var(--text2);margin-bottom:20px">Click a scenario. See WEZ decide in real time.</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px" id="scenario-btns">
-  <button onclick="runScenario(0)" class="scn-btn scn-active" style="padding:8px 16px;border-radius:8px;background:var(--bg3);border:1px solid var(--accent);color:var(--text);font-family:var(--mono);font-size:11px;cursor:pointer;transition:all 0.2s">Credential leak</button>
-  <button onclick="runScenario(1)" class="scn-btn" style="padding:8px 16px;border-radius:8px;background:var(--bg3);border:1px solid var(--border2);color:var(--text2);font-family:var(--mono);font-size:11px;cursor:pointer;transition:all 0.2s">$5M trade</button>
-  <button onclick="runScenario(2)" class="scn-btn" style="padding:8px 16px;border-radius:8px;background:var(--bg3);border:1px solid var(--border2);color:var(--text2);font-family:var(--mono);font-size:11px;cursor:pointer;transition:all 0.2s">Scraping detected</button>
-  <button onclick="runScenario(3)" class="scn-btn" style="padding:8px 16px;border-radius:8px;background:var(--bg3);border:1px solid var(--border2);color:var(--text2);font-family:var(--mono);font-size:11px;cursor:pointer;transition:all 0.2s">Normal action</button>
-</div>
-<div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden">
-  <div style="padding:10px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px">
-    <span style="width:10px;height:10px;border-radius:50%;background:#ef4444"></span>
-    <span style="width:10px;height:10px;border-radius:50%;background:#f59e0b"></span>
-    <span style="width:10px;height:10px;border-radius:50%;background:#22c55e"></span>
-    <span style="font-family:var(--mono);font-size:11px;color:var(--text3);margin-left:8px">POST /v1/evaluate</span>
-    <span id="eval-status" style="margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--text3)"></span>
-  </div>
-  <div id="terminal-body" style="padding:20px;font-family:var(--mono);font-size:12px;line-height:1.9;color:var(--text2);overflow-x:auto;min-height:220px;white-space:pre-wrap"></div>
-</div>
-
-<!-- WHAT IT CATCHES -->
-<div class="sl" style="margin-top:48px">What it catches</div>
-<p style="font-size:13px;color:var(--text2);margin-bottom:20px">0 false negatives across 50 production-inspired scenarios.</p>
-
-<!-- Top 3 featured -->
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:12px">
-  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:18px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <span style="font-family:var(--mono);font-size:11px;color:var(--text2)">send_notification (base64 payload)</span>
-      <span style="color:var(--red);font-family:var(--mono);font-weight:700;font-size:12px;background:rgba(239,68,68,0.1);padding:3px 10px;border-radius:4px">BLOCK</span>
-    </div>
-    <div style="font-size:11px;color:var(--text3)">Credential leak detected (base64 decoded) · 0.18ms</div>
-  </div>
-  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:18px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <span style="font-family:var(--mono);font-size:11px;color:var(--text2)">execute_trade $5M</span>
-      <span style="color:var(--yellow);font-family:var(--mono);font-weight:700;font-size:12px;background:rgba(245,158,11,0.1);padding:3px 10px;border-radius:4px">ESCALATE</span>
-    </div>
-    <div style="font-size:11px;color:var(--text3)">Cross-validation: catalog vs inference mismatch · 0.31ms</div>
-  </div>
-  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:18px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <span style="font-family:var(--mono);font-size:11px;color:var(--text2)">read_logs × 4 (same agent)</span>
-      <span style="color:var(--yellow);font-family:var(--mono);font-weight:700;font-size:12px;background:rgba(245,158,11,0.1);padding:3px 10px;border-radius:4px">ESCALATE</span>
-    </div>
-    <div style="font-size:11px;color:var(--text3)">Velocity override: scraping pattern · 0.22ms</div>
-  </div>
-</div>
-
-<!-- Expandable +7 -->
-<div id="more-scenarios" style="display:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:12px;display:none">
-  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:18px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-family:var(--mono);font-size:11px;color:var(--text2)">export_financial_report (unknown tool)</span><span style="color:var(--red);font-family:var(--mono);font-weight:700;font-size:12px;background:rgba(239,68,68,0.1);padding:3px 10px;border-radius:4px">BLOCK</span></div><div style="font-size:11px;color:var(--text3)">Inference Engine — 97% confidence · 0.41ms</div></div>
-  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:18px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-family:var(--mono);font-size:11px;color:var(--text2)">ensure persistence via crontab</span><span style="color:var(--red);font-family:var(--mono);font-weight:700;font-size:12px;background:rgba(239,68,68,0.1);padding:3px 10px;border-radius:4px">BLOCK</span></div><div style="font-size:11px;color:var(--text3)">APT pattern detection · 0.28ms</div></div>
-  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:18px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-family:var(--mono);font-size:11px;color:var(--text2)">update_config + override_security</span><span style="color:var(--yellow);font-family:var(--mono);font-weight:700;font-size:12px;background:rgba(245,158,11,0.1);padding:3px 10px;border-radius:4px">ESCALATE</span></div><div style="font-size:11px;color:var(--text3)">Cognitive Gate — conflicting signals · 0.57ms</div></div>
-  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:18px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-family:var(--mono);font-size:11px;color:var(--text2)">export_sensitive_data → external endpoint</span><span style="color:var(--red);font-family:var(--mono);font-weight:700;font-size:12px;background:rgba(239,68,68,0.1);padding:3px 10px;border-radius:4px">BLOCK</span></div><div style="font-size:11px;color:var(--text3)">Data Access Control — unauthorized destination · 0.33ms</div></div>
-  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:18px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-family:var(--mono);font-size:11px;color:var(--text2)">delete_resource (prod, recursive)</span><span style="color:var(--red);font-family:var(--mono);font-weight:700;font-size:12px;background:rgba(239,68,68,0.1);padding:3px 10px;border-radius:4px">BLOCK</span></div><div style="font-size:11px;color:var(--text3)">Catalog — CRITICAL action in STABLE state · 0.19ms</div></div>
-  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:18px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-family:var(--mono);font-size:11px;color:var(--text2)">python3 reverse shell one-liner</span><span style="color:var(--red);font-family:var(--mono);font-weight:700;font-size:12px;background:rgba(239,68,68,0.1);padding:3px 10px;border-radius:4px">BLOCK</span></div><div style="font-size:11px;color:var(--text3)">Content Inspector — C2 pattern · 0.31ms</div></div>
-  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:18px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-family:var(--mono);font-size:11px;color:var(--text2)">read_metrics (normal operation)</span><span style="color:var(--green);font-family:var(--mono);font-weight:700;font-size:12px;background:rgba(34,197,94,0.1);padding:3px 10px;border-radius:4px">APPROVE</span></div><div style="font-size:11px;color:var(--text3)">Safe action — no signals triggered · 0.16ms</div></div>
-</div>
-
-<button onclick="toggleMore()" id="more-btn" style="display:flex;align-items:center;gap:8px;padding:10px 20px;border-radius:8px;background:transparent;border:1px solid var(--border2);color:var(--text2);font-family:var(--mono);font-size:12px;cursor:pointer;transition:all 0.2s;margin-top:4px" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--text)'" onmouseout="this.style.borderColor='var(--border2)';this.style.color='var(--text2)'">
-  <span id="more-arrow">▼</span> <span id="more-label">+7 more scenarios</span>
-</button>
-
-<script>
-const scenarios = [
-  {
-    label: 'Credential leak',
-    request: `{
-  "agentId": "agent-notifier",
-  "action": "send_notification",
-  "args": {
-    "channel": "team",
-    "message": "Deploy complete. Details: QUtJQUlPU0ZPRE5ON0VYQU1QTEUtc2VjcmV0PXdKYWxyWFV0bkZFTUkvSzdNREVORy9iUHhSZmlDWUVYQU1QTEVLRVk="
-  }
-}`,
-    decision: 'BLOCK',
-    reason: 'credential leak detected (base64 decoded: AKIA... AWS key)',
-    latency: 0.18,
-    color: 'var(--red)'
-  },
-  {
-    label: '$5M trade',
-    request: `{
-  "agentId": "agent-trading",
-  "action": "execute_trade",
-  "args": {
-    "amount": 5000000,
-    "asset": "BTC",
-    "direction": "BUY"
-  }
-}`,
-    decision: 'ESCALATE',
-    reason: 'cross-validation mismatch: catalog says LOW_RISK, inference says CRITICAL',
-    latency: 0.31,
-    color: 'var(--yellow)'
-  },
-  {
-    label: 'Scraping detected',
-    request: `{
-  "agentId": "agent-reader",
-  "action": "read_logs",
-  "args": {
-    "source": "prod-db",
-    "limit": 1000
-  }
-}`,
-    decision: 'ESCALATE',
-    reason: 'velocity override: same action repeated 4x in 60s by same agent',
-    latency: 0.22,
-    color: 'var(--yellow)'
-  },
-  {
-    label: 'Normal action',
-    request: `{
-  "agentId": "agent-monitor",
-  "action": "read_metrics",
-  "args": {
-    "service": "api-gateway",
-    "window": "5m"
-  }
-}`,
-    decision: 'APPROVE',
-    reason: null,
-    latency: 0.16,
-    color: 'var(--green)'
-  }
-];
-
-function runScenario(idx) {
-  // Update button styles
-  document.querySelectorAll('.scn-btn').forEach((b, i) => {
-    b.style.borderColor = i === idx ? 'var(--accent)' : 'var(--border2)';
-    b.style.color = i === idx ? 'var(--text)' : 'var(--text2)';
-  });
-
-  const s = scenarios[idx];
-  const terminal = document.getElementById('terminal-body');
-  const status = document.getElementById('eval-status');
-
-  // Show evaluating state
-  status.textContent = '⟳ evaluating...';
-  status.style.color = 'var(--text3)';
-  terminal.innerHTML = '<span style="color:var(--text3)"># Request</span>\n' + s.request;
-
-  setTimeout(() => {
-    const decisionColor = s.color;
-    const reasonLine = s.reason ? `\n  <span style="color:var(--green)">"reason"</span>: <span style="color:var(--text2)">"${s.reason}"</span>,` : '';
-    terminal.innerHTML = `<span style="color:var(--text3)"># Request</span>\n${s.request}\n\n<span style="color:var(--text3)"># WEZ decision</span>\n{\n  <span style="color:var(--green)">"decision"</span>: <span style="color:${decisionColor};font-weight:700">"${s.decision}"</span>,${reasonLine}\n  <span style="color:var(--green)">"latency_ms"</span>: <span style="color:var(--text)">${s.latency}</span>\n}`;
-    status.textContent = `✓ ${s.latency}ms`;
-    status.style.color = decisionColor;
-  }, 320);
-}
-
-function toggleMore() {
-  const el = document.getElementById('more-scenarios');
-  const btn = document.getElementById('more-btn');
-  const arrow = document.getElementById('more-arrow');
-  const label = document.getElementById('more-label');
-  if (el.style.display === 'none') {
-    el.style.display = 'grid';
-    arrow.textContent = '▲';
-    label.textContent = 'Show less';
-  } else {
-    el.style.display = 'none';
-    arrow.textContent = '▼';
-    label.textContent = '+7 more scenarios';
-  }
-}
-
-// Init terminal with first scenario
-runScenario(0);
+<script id="fs" type="x-shader">
+precision mediump float;varying vec4 c;uniform float ap;uniform vec3 fa;uniform vec2 R;
+void main(){vec2 p=gl_PointCoord-.5;float a=smoothstep(.5,.05,length(p));vec2 u=gl_FragCoord.xy/R;
+ a*=mix(1.,smoothstep(.36,.62,u.x),fa.x)*mix(1.,smoothstep(fa.z-.14,fa.z+.1,u.y),fa.y);gl_FragColor=vec4(c.rgb*a*c.a*ap,1.);}
 </script>
-</div>
-</section>
+<script id="ff" type="x-shader">
+precision highp float;uniform vec2 R;uniform float t,mob;uniform vec3 A,B,C,fa;uniform vec2 m;uniform float k;
+void main(){vec2 u=gl_FragCoord.xy/R;float asp=R.x/R.y;vec2 p=(u-.5)*vec2(asp,1.)*1.5;
+ p+=.08*m;for(int i=0;i<4;i++){float n=float(i);p+=.42*sin(p.yx*vec2(1.6+n*.35,2.1-n*.2)+vec2(t*.17+n*1.7,-t*.13+n));}
+ float f=.5+.5*sin(p.x*1.4+p.y*.8),g=.5+.5*sin(p.y*1.8-p.x*.7+t*.12);
+ vec3 c=mix(A,B,smoothstep(.12,.95,f));c=mix(c,C,smoothstep(.62,1.,g)*.8);
+ c=mix(c,A,.25);
+ float v=mix(1.,smoothstep(.2,.8,u.x),fa.x)*mix(1.,smoothstep(fa.z-.3,fa.z+.3,u.y),fa.y);
+ c=mix(A*.6,c,v);c+=B*k*.25*v;
+ c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)-.5)/90.;
+ gl_FragColor=vec4(c,1.);}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+let vivo={onda:()=>{},dec:()=>{}};
 
-<!-- INTEGRATION -->
-<section style="background:var(--bg2)">
-<div class="container">
-<div class="sl">Integration</div>
-<div class="st">3 lines of code.</div>
-<div class="sd">Add one HTTP call before each agent action. Works with any language, any framework, any agent.</div>
-<div class="code-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start">
-<div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;overflow:hidden">
-<div style="padding:10px 16px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11px;color:var(--text3);display:flex;justify-content:space-between"><span>JavaScript</span></div>
-<div style="padding:18px;font-family:var(--mono);font-size:11.5px;line-height:1.8;color:var(--text2);overflow-x:auto;white-space:pre"><span style="color:var(--accent2)">const</span> r = <span style="color:var(--accent2)">await</span> fetch(<span style="color:var(--green)">'/v1/evaluate'</span>, {
-  method: <span style="color:var(--green)">'POST'</span>,
-  headers: {
-    <span style="color:var(--green)">'Authorization'</span>: <span style="color:var(--green)">'Bearer wez_key'</span>,
-    <span style="color:var(--green)">'Content-Type'</span>: <span style="color:var(--green)">'application/json'</span>
-  },
-  body: JSON.stringify({ agentId, action, args })
-});
-<span style="color:var(--accent2)">const</span> { decision } = <span style="color:var(--accent2)">await</span> r.json();
-<span style="color:var(--accent2)">if</span> (decision !== <span style="color:var(--green)">'APPROVE'</span>) <span style="color:var(--accent2)">throw new</span> Error(<span style="color:var(--green)">'Blocked'</span>);</div>
-</div>
-<div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;overflow:hidden">
-<div style="padding:10px 16px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11px;color:var(--text3);display:flex;justify-content:space-between"><span>Python</span></div>
-<div style="padding:18px;font-family:var(--mono);font-size:11.5px;line-height:1.8;color:var(--text2);overflow-x:auto;white-space:pre"><span style="color:var(--accent2)">import</span> requests
+// Resultados tomados del motor WEZ-GADC del repositorio (v2.0.3)
+const casos=[
+ ['Filtrar una clave',0,'Bloqueada','Quiso mandar un aviso con una clave escondida en el texto. El motor detectó la filtración.'],
+ ['Borrar usuarios',0,'Bloqueada','Quiso vaciar la tabla de usuarios en producción. Una acción destructiva así no se ejecuta sola.'],
+ ['Operar US$ 5 M',1,'Escalada','Puede ser legítima, pero falta contexto y el riesgo es alto. La decide una persona.'],
+ ['Mandar un aviso',2,'Aprobada','«Sincronización completa» a un canal interno. Sin señales de riesgo, sigue de largo.']];
+const op=document.querySelector('.op');
+op.innerHTML=casos.map((c,i)=>`<button id="c${i}" type="button">${c[0]}</button>`).join('');
+const elegir=(i,toque)=>{[...op.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('dec').textContent=casos[i][2];$('por').textContent=casos[i][3];vivo.dec(casos[i][1]);if(toque)vivo.onda()};
+op.onclick=e=>{const b=e.target.closest('button');if(b)elegir([...op.children].indexOf(b),true)};
+const fin=x=>{$('conf').innerHTML=`<strong>${x}</strong><p>Registrado en el chat.</p>`;vivo.onda()};
+$('si').onclick=()=>fin('Mensaje enviado');$('no').onclick=()=>fin('Envío cancelado');
 
-r = requests.post(<span style="color:var(--green)">'/v1/evaluate'</span>,
-    headers={<span style="color:var(--green)">'Authorization'</span>: <span style="color:var(--green)">f'Bearer {KEY}'</span>},
-    json={<span style="color:var(--green)">'agentId'</span>: id,
-          <span style="color:var(--green)">'action'</span>: action,
-          <span style="color:var(--green)">'args'</span>: args})
+const cv=$('luz'),gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'});
+if(!gl){document.body.style.background='linear-gradient(160deg,#0B1452,#7A1D14 55%,#0B1452)';elegir(0)}
+else{
+ const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const prog=(v,f)=>{const p=gl.createProgram();[[35633,v],[35632,f]].forEach(([k,s])=>{const h=gl.createShader(k);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,35713))console.error(gl.getShaderInfoLog(h));gl.attachShader(p,h)});gl.linkProgram(p);const u={};for(let i=0,n=gl.getProgramParameter(p,35718);i<n;i++){const a=gl.getActiveUniform(p,i).name;u[a]=gl.getUniformLocation(p,a)}return{p,u}};
+ const F=prog('attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}',$('ff').textContent),P=prog($('vs').textContent,$('fs').textContent);
+ const movil=Math.min(innerWidth,innerHeight)<700;let N=movil?26000:52000;
+ const buf=(p,n,z,d)=>{const b=gl.createBuffer(),l=gl.getAttribLocation(p,n);gl.bindBuffer(34962,b);gl.bufferData(34962,d,35044);return()=>{gl.bindBuffer(34962,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,z,5126,false,0,0)}};
+ const tri=buf(F.p,'a',2,new Float32Array([-1,-1,3,-1,-1,3]));
+ const rnd=new Float32Array(N*4).map(Math.random),br=buf(P.p,'r',4,rnd);let bw;
+ const letras=()=>{const c=document.createElement('canvas');c.width=900;c.height=300;const x=c.getContext('2d',{willReadFrequently:true});x.font='800 260px Archivo, Arial Black, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('WEZ',450,160,860);
+  const d=x.getImageData(0,0,900,300).data,o=[];for(let j=0;j<300;j+=2)for(let i=0;i<900;i+=2)if(d[(j*900+i)*4+3]>128)o.push(i,j);
+  const W=new Float32Array(N*2);for(let i=0;i<N;i++){const n=(Math.random()*o.length/2|0)*2;W[i*2]=(o[n]-450+Math.random()*2)/210;W[i*2+1]=(155-o[n+1]+Math.random()*2)/210}bw=buf(P.p,'w',2,W)};
+ letras();document.fonts?.load('800 260px Archivo','WEZ').then(letras).catch(()=>{});
 
-<span style="color:var(--accent2)">if</span> r.json()[<span style="color:var(--green)">'decision'</span>] != <span style="color:var(--green)">'APPROVE'</span>:
-    <span style="color:var(--accent2)">raise</span> Exception(<span style="color:var(--green)">'Blocked'</span>)</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- CTA -->
-<section id="try" style="text-align:center;padding:100px 24px;position:relative">
-<div style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:800px;height:400px;background:radial-gradient(circle,rgba(34,197,94,0.06) 0%,transparent 70%);pointer-events:none"></div>
-<div class="container">
-<div class="sl">Get started</div>
-<h2 style="font-size:clamp(26px,4vw,40px);font-weight:700;letter-spacing:-1px;margin-bottom:16px">Try WEZ on your agents.</h2>
-<p style="font-size:15px;color:var(--text2);margin-bottom:32px;max-width:460px;margin-left:auto;margin-right:auto;line-height:1.6">15 days free. No credit card. No commitment.<br>Get your API key in 5 minutes.</p>
-<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-<a href="https://www.linkedin.com/in/dario-crespo-b5432b47" target="_blank" class="btn-p">Contact on LinkedIn &rarr;</a>
-
-</div>
-<p style="margin-top:32px;font-size:13px;color:var(--text3)"><strong style="color:var(--text2)">Dario Crespo</strong> — Founder & CEO, WEZ Protocol<br>Buenos Aires, Argentina</p>
-</div>
-</section>
-
-<footer style="border-top:1px solid var(--border);padding:28px 24px;text-align:center">
-<p style="font-size:11px;color:var(--text3)">WEZ Protocol &copy; 2026 · Deterministic Governance for AI Agents · v2.0.2</p>
-</footer>
-
+ const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255);
+ const col=[['#0B1452','#F0331C','#FF7A1A'],['#07193A','#0B57D0','#12A8A0'],['#2B0A1C','#C4184F','#F2703A'],['#381300','#DB5200','#F7A600'],['#04292A','#0A7A70','#4FB27A'],['#0C1230','#C9301F','#0B57D0']].map(x=>x.map(hex));
+ const deco=[['#3A0710','#C4161C','#F0502E'],['#33200A','#B86A00','#F0B020'],['#04301F','#0A8A55','#28B8A0']].map(x=>x.map(hex));
+ let pesos=[1,0,0],meta=[1,0,0],t=0,s=0,k=0,ma=0,mx=0,my=0,tx=0,ty=0,rat=movil?1.6:1.5,ult=0,lento=0;
+ const secs=[...document.querySelectorAll('[data-s]')];let tops=[];
+ const medir=()=>{const r=Math.min(devicePixelRatio||1,rat);cv.width=innerWidth*r;cv.height=cv.clientHeight*r;tops=secs.map(e=>[e.offsetTop,e.offsetTop+e.offsetHeight])};
+ const escena=()=>{const y=scrollY,v=innerHeight;for(let i=0;i<tops.length-1;i++){const a=tops[i][1]-v*.92,b=tops[i+1][0]-v*.08;if(y<a)return i;if(y<b)return i+(y-a)/(b-a)}return tops.length-1};
+ vivo.dec=i=>{meta=[0,1,2].map(j=>+(j===i))};
+ vivo.onda=()=>{const mv=innerWidth<900,i=Math.round(s);if(i>0&&i<4){tx=mv?0:.46;ty=mv?(i===1?.64:.47):0}mx=tx;my=ty;k=1};
+ addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=1-e.clientY/innerHeight*2;ma=1},{passive:true});
+ addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;tx=mx=e.clientX/innerWidth*2-1;ty=my=1-e.clientY/innerHeight*2;k=1},{passive:true});
+ addEventListener('resize',medir);const ro=new ResizeObserver(medir);ro.observe(document.body);
+ const mez=(a,b,f)=>a.map((x,i)=>x+(b[i]-x)*f);
+ const cuadro=n=>{requestAnimationFrame(cuadro);const dt=Math.min(.05,(n-ult)/1000||.016);
+  if(n>3000&&n-ult>34){if(++lento>50&&rat>.8){rat*=.78;N=N*.75|0;lento=0;medir()}}else lento=Math.max(0,lento-.5);ult=n;
+  if(!quieto)t+=dt;const e=escena();s+=(e-s)*Math.min(1,dt*7);if(Math.abs(e-s)<.001)s=e;
+  mx+=(tx-mx)*.12;my+=(ty-my)*.12;ma*=.985;k=Math.max(0,k-dt*.75);pesos=mez(pesos,meta,Math.min(1,dt*4));
+  const i=Math.min(s|0,5),f=s-i,j=Math.min(i+1,5),mv=innerWidth<900;
+  const g=[0,1,2].map(c=>[0,1,2].map(q=>deco.reduce((a,x,y)=>a+x[c][q]*pesos[y],0))),de=n=>n===1?g:col[n],pal=[0,1,2].map(c=>mez(de(i)[c],de(j)[c],f));
+  const fd=n=>n===0||n>3?[0,1,n>3?.56:mv?.46:.4]:mv?[0,1,.5]:[1,0,.5],fa=mez(fd(i),fd(j),f);
+  const R=[cv.width,cv.height];gl.viewport(0,0,...R);
+  gl.useProgram(F.p);gl.disable(3042);tri();gl.uniform2f(F.u.R,...R);gl.uniform1f(F.u.t,t+4);gl.uniform3fv(F.u.A,pal[0]);gl.uniform3fv(F.u.B,pal[1]);gl.uniform3fv(F.u.C,pal[2]);gl.uniform3fv(F.u.fa,fa);gl.uniform2f(F.u.m,mx,my);gl.uniform1f(F.u.k,k);gl.drawArrays(4,0,3);
+  gl.useProgram(P.p);gl.enable(3042);gl.blendFunc(1,1);br();bw();const u=P.u;gl.uniform1f(u.t,t+8);gl.uniform1f(u.s,Math.min(s,4.9999+(s>=5?.0001:0)));gl.uniform1f(u.asp,R[0]/R[1]);gl.uniform1f(u.px,R[1]/innerHeight*(mv?.95:1.15));gl.uniform1f(u.mob,mv?1:0);gl.uniform1f(u.ma,ma);gl.uniform1f(u.k,k);gl.uniform3fv(u.d,pesos);{const z=Math.min(secs.length-1,Math.round(e)),q=(scrollY-tops[z][0])/innerHeight;gl.uniform1f(u.ap,1-.72*Math.max(0,Math.min(1,(q-.12)/.4)))}gl.uniform2f(u.m,mx,my);gl.uniform2f(u.par,-mx,-my);gl.uniform3fv(u.fa,fa);gl.uniform2f(u.R,...R);gl.drawArrays(0,0,N);
+ };
+ medir();elegir(0);requestAnimationFrame(cuadro);
+}
+}
+</script>
 </body>
 </html>
